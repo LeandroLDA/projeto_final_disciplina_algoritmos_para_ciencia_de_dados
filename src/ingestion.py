@@ -45,7 +45,7 @@ def extrair_amostra() -> None:
         ) TO '{ARQUIVO_PROCESSED}' (HEADER, DELIMITER ',');
     """
     
-    print("Conectando aos arquivos raw (out-of-core)...")
+    print("Conectando aos arquivos raw")
     print("Executando JOIN e extraindo amostra...")
     
     duckdb.sql(query_extracao)

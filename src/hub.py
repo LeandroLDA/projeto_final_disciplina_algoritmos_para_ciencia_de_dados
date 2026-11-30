@@ -7,7 +7,6 @@ load_dotenv()
 HF_TOKEN = os.getenv("HF_TOKEN")
 HF_REPO_ID = "algoritmos-mecai-usp/scania_x_component"
 
-# A raiz do seu projeto local (onde estão as pastas src/, data/, docs/)
 BASE_DIR = Path(__file__).resolve().parents[1]
 
 def push_raw_data() -> None:
