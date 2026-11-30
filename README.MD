@@ -11,71 +11,64 @@
 
 </div>
 
-Este repositório contém o sistema desenvolvido para o projeto final da disciplina de **Algoritmos para Ciência de Dados** do Mestrado Profissional (MECAI) do ICMC-USP[cite: 1]. 
+Este repositório contém o sistema desenvolvido para o projeto final da disciplina de **Algoritmos para Ciência de Dados** do Mestrado Profissional (MECAI) do ICMC-USP.
 
-O sistema integra algoritmos próprios implementados em Python, avaliando como as características dos dados e a frequência de consultas/atualizações afetam o desempenho computacional e as escolhas de projeto[cite: 1]. O contexto de aplicação é o **Monitoramento de Equipamentos Industriais**[cite: 7].
+O sistema integra algoritmos próprios implementados em Python, avaliando como as características dos dados e a frequência de consultas/atualizações afetam o desempenho computacional e as escolhas de projeto no contexto do **Monitoramento de Equipamentos Industriais**.
 
 ## 📌 Contexto e Base de Dados
 
-O domínio escolhido aborda a manutenção preditiva em caminhões pesados, utilizando a base de dados real **SCANIA Component X Dataset**[cite: 10, 13]. Este *dataset* contém séries temporais multivariadas com leituras operacionais e registros de reparo[cite: 10, 14].
+O domínio escolhido aborda a manutenção preditiva em caminhões pesados, utilizando a base de dados real **SCANIA Component X Dataset**, composta por séries temporais multivariadas com leituras operacionais e registros de reparo.
 
-Para adequação às restrições estritas do projeto[cite: 2]:
-- Foi gerado um **identificador inteiro não negativo e único** para cada registro (`id_registro`) através de uma *window function* na extração via DuckDB, sendo mantido imutável durante o ciclo de vida da instância[cite: 2, 5].
-- O atributo textual obrigatório e relevante ao domínio não advém de categorias genéricas, mas sim do cruzamento das leituras com os rótulos de reparo (`train_tte.csv`), traduzindo o indicador de falha para a coluna de texto `status_equipamento` (ex: `'Falha e Reparo'` ou `'Operacao Normal'`)[cite: 2, 11].
-- Foram preservados apenas os atributos numéricos de caráter cumulativo (ex: `time_step`, `171_0`, `100_0`), descartando histogramas multidimensionais para otimizar o processamento dos algoritmos de busca e ordenação[cite: 4, 10].
+Para adequação às restrições técnicas do projeto:
+* Foi gerado um **identificador inteiro não negativo e único** para cada registro (`id_registro`) através de uma *window function* na extração via DuckDB, mantido imutável durante o ciclo de vida da instância.
+* O atributo textual relevante ao domínio resulta do cruzamento das leituras com os rótulos de reparo (`train_tte.csv`), traduzindo o indicador de falha para a coluna `status_equipamento` (ex.: `'Falha e Reparo'` ou `'Operacao Normal'`).
+* Foram preservados apenas os atributos numéricos cumulativos (ex.: `time_step`, `171_0`, `100_0`), descartando histogramas multidimensionais para otimizar o processamento dos algoritmos de busca e ordenação.
 
 ## 🏗️ Arquitetura e Estrutura de Pastas
 
-O sistema foi desenhado sob o paradigma de Orientação a Objetos, utilizando contratos explícitos e injeção de dependências (Padrão *Strategy*) para intercambiar algoritmos sem alterar a lógica de serviço[cite: 3].
+O sistema segue o paradigma de Orientação a Objetos com contratos explícitos e injeção de dependências (**Padrão *Strategy***), permitindo intercambiar algoritmos sem alterar a lógica de serviço.
 
 ```text
 📦 projeto_final_disciplina_algoritmos_para_ciencia_de_dados
  ┣ 📂 .github
  ┃ ┣ 📂 ISSUE_TEMPLATE      # Padrões para Bug, Feature e Task
  ┃ ┗ 📂 workflows           # CI/CD com GitHub Actions para Pytest
+ ┣ 📂 Colab                 # Notebooks e scripts adaptados para execução no Google Colab
  ┣ 📂 data
- ┃ ┣ 📂 experiments         # Saídas geradas (.csv) com resultados de desempenho[cite: 2]
+ ┃ ┣ 📂 experiments         # Saídas geradas (.csv) com resultados de desempenho
  ┃ ┣ 📂 processed           # Amostra unificada (scania_amostra_10k.csv) gerada pelo DuckDB
- ┃ ┗ 📂 raw                 # Arquivos brutos (ignorados no git). Sincronizados via Hugging Face Hub
- ┣ 📂 docs                  # Relatórios, diagramas de classes e artefatos de defesa[cite: 8]
- ┣ 📂 notebooks             # Exploração de dados (EDA) e plotagem de gráficos finais[cite: 4]
+ ┃ ┗ 📂 raw                 # Arquivos brutos (ignorados no git), sincronizados via Hugging Face Hub
+ ┣ 📂 docs                  # Relatórios, diagramas de classes e artefatos de defesa
+ ┣ 📂 notebooks             # Exploração de dados (EDA) e plotagem de gráficos finais
  ┣ 📂 src                   # Núcleo do sistema OO
  ┃ ┣ 📜 hub.py              # Script para pull/push de dados processados via Hugging Face
- ┃ ┣ 📜 ingestion.py        # Pipeline out-of-core com DuckDB (Join, transformação textual e amostragem)
- ┃ ┣ 📜 domain.py           # Entidades (Registros) com encapsulamento rigoroso[cite: 3]
- ┃ ┣ 📜 experiments.py      # Executor isolado para medição de tempos e comparações[cite: 3, 6]
- ┃ ┣ 📜 hashtable.py        # Tabela Hash própria com política de resolução de colisões[cite: 3, 5]
- ┃ ┣ 📜 repository.py       # Repositório central, gerenciamento de coleções e índices[cite: 3]
- ┃ ┣ 📜 searching.py        # Algoritmos de busca (Binária, Sequencial, Indexada/Exponencial)[cite: 3, 4]
- ┃ ┗ 📜 sorting.py          # Algoritmos de ordenação (Merge/Quick Sort, Heapsort, Elementar)[cite: 3, 4]
- ┣ 📂 tests                 # Suite de testes automatizados unitários e de integração[cite: 7]
+ ┃ ┣ 📜 ingestion.py        # Pipeline out-of-core com DuckDB (join, transformação textual e amostragem)
+ ┃ ┣ 📜 domain.py           # Entidades (Registros) com encapsulamento rigoroso
+ ┃ ┣ 📜 experiments.py      # Executor isolado para medição de tempos e comparações
+ ┃ ┣ 📜 hashtable.py        # Tabela Hash própria com política de resolução de colisões
+ ┃ ┣ 📜 repository.py       # Repositório central, gerenciamento de coleções e índices
+ ┃ ┣ 📜 searching.py        # Algoritmos de busca (Binária, Sequencial, Indexada/Exponencial)
+ ┃ ┗ 📜 sorting.py          # Algoritmos de ordenação (Merge/Quick Sort, Heapsort, Elementar)
+ ┣ 📂 tests                 # Suíte de testes automatizados unitários e de integração
  ┃ ┣ 📜 test_domain.py
  ┃ ┗ 📜 test_algorithms.py
  ┣ 📜 .env                  # Variáveis de ambiente (HF_TOKEN) - Ignorado no controle de versão
  ┣ 📜 .gitignore
  ┣ 📜 README.md
- ┗ 📜 requirements.txt      # Dependências (pytest, pandas, matplotlib, duckdb, huggingface_hub)[cite: 4, 8]
+ ┗ 📜 requirements.txt      # Dependências (pytest, pandas, matplotlib, duckdb, huggingface_hub)
 
 ```
 
 ## 🚀 Funcionalidades e Requisitos Técnicos
 
-* **Ordenação:** Três algoritmos próprios (elementar, estrutural recursiva e Heapsort) operando sob uma interface comum.
-
-
-* **Busca:** Métodos sequencial, binário e um método adicional avançado operando sobre os dados no repositório.
-
-
-* **Tabela Hash:** Estrutura própria encapsulando inserção, consulta, remoção e estudo de fator de carga.
-
-
-* **Experimentos:** Execução e comparação padronizada (usando `time.perf_counter_ns`), exportando configuração, tamanho, distribuição e repetições.
-
-
+* **Ordenação (`src/sorting.py`):** Três algoritmos próprios (elementar, estrutural recursiva e Heapsort) operando sob uma interface comum.
+* **Busca (`src/searching.py`):** Métodos sequencial, binário e método adicional avançado (indexada/exponencial) operando sobre os dados no repositório.
+* **Tabela Hash (`src/hashtable.py`):** Estrutura própria encapsulando inserção, consulta, remoção e análise de fator de carga.
+* **Experimentos (`src/experiments.py`):** Execução e comparação padronizada com `time.perf_counter_ns`, exportando configuração, tamanho de entrada, distribuição e repetições para `data/experiments/`.
 
 ## 🛠️ Como Reproduzir (Guia Rápido)
 
-Para testar as funcionalidades pelo terminal, sem depender de extensões de editores:
+Para testar as funcionalidades pelo terminal:
 
 **1. Clone o repositório e acesse a pasta:**
 
@@ -89,9 +82,9 @@ cd projeto_final_disciplina_algoritmos_para_ciencia_de_dados
 
 ```bash
 python -m venv .venv
-source .venv/bin/activate  # Linux/macOS
+source .venv/bin/activate      # Linux/macOS
 # ou
-.venv\Scripts\activate     # Windows (PowerShell)
+.venv\Scripts\Activate.ps1      # Windows (PowerShell)
 
 ```
 
@@ -109,7 +102,7 @@ python -m src.hub
 
 ```
 
-*(A base original pesa 1.1GB e não é versionada no GitHub. O script conectará ao repositório público `algoritmos-mecai-usp` e baixará apenas a estrutura processada para uso offline na pasta `data/processed`).*
+> *Nota:* A base original pesa ~1,1 GB e não é versionada no Git. O script conecta-se ao repositório público `algoritmos-mecai-usp` e baixa a estrutura processada para uso offline na pasta `data/processed/`.
 
 **5. Execute os testes unitários de consistência:**
 
@@ -127,6 +120,6 @@ python -m src.experiments
 
 ---
 
-Projeto acadêmico desenvolvido em cumprimento aos requisitos da disciplina do MECAI / ICMC-USP. Referências bibliográficas completas encontram-se na documentação na pasta `/docs`.
+Projeto acadêmico desenvolvido em cumprimento aos requisitos da disciplina do MECAI / ICMC-USP. As referências bibliográficas completas e a documentação técnica encontram-se na pasta `docs/`.
 
 ```
