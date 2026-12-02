@@ -117,7 +117,33 @@ pytest tests/
 python -m src.experiments
 
 ```
+## 🛠️ Como Reproduzir se já possui a versão descompactada (Guia Rápido)
 
+Para testar as funcionalidades pelo terminal, sem depender de extensões de editores:
+
+### 1. Instale as dependências
+
+```bash
+pip install -r requirements.txt
+```
+
+### 2. Rode o executor de experimentos
+
+```bash
+python -m src.main
+```
+
+### 3. Execute os testes unitários de consistência
+
+```bash
+python -m pytest tests -v
+```
+
+### 4. Salve os testes unitários de consistência
+
+```bash
+python -m pytest tests -v > data/experiments/06_testes.txt
+```
 ---
 
 Projeto acadêmico desenvolvido em cumprimento aos requisitos da disciplina do MECAI / ICMC-USP. As referências bibliográficas completas e a documentação técnica encontram-se na pasta `docs/`.
